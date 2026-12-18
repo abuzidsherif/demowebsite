@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical translation website</title>
+<meta name="claude:search" content="A one-page website for a medical translation company, with navigation, services, a four-step process, languages, quality notes and a quote request contact form. Deep clinical blue and white with a coral accent, and an illustration of a medical report translated side by side. Similar to a landing page for a life-sciences language services provider.">
+<meta name="description" content="Medical translation for clinical trials, regulatory submissions, medical devices and patient materials, by translators with medical backgrounds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1824);
+--ink:light-dark(#0c1b26,#e8eef3);
+--mute:light-dark(#4a5a66,#9fb1bf);
+--deep:#0b3d5c;--deep2:#082c43;
+--pale:light-dark(#eef4f8,#0f2231);
+--line:light-dark(#d5e1ea,#1f3647);
+--acc:#ef5a4c;--card:light-dark(#ffffff,#112838)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,54px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+p{margin:0 0 1em}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:60ch}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:var(--deep2);color:#fff;padding:0 max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;color:#cfe0ec}
+nav a:hover{color:#fff;background:#ffffff14}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;background:var(--acc);color:#fff;font-size:16px;font-weight:600;line-height:1;font-family:inherit;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#d94537}
+.btn.ghost{background:transparent;border:1.5px solid #ffffff55}
+.btn.ghost:hover{background:#ffffff12}
+:focus-visible{outline:3px solid #ffb4ac;outline-offset:2px}
+@media(max-width:760px){nav{display:none}}
+
+/* hero */
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{color:#c8dbe8}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 30px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;padding:0;margin:0;list-style:none;color:#c8dbe8;font-size:15px}
+.facts li{display:flex;gap:8px;align-items:center}
+.facts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* services */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:36px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.svc svg{width:44px;height:44px;margin-bottom:14px}
+.svc p{color:var(--mute);margin:0;font-size:15.5px}
+.svc ul{margin:12px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--mute)}
+.svc li{padding:3px 0}
+.svc li::before{content:"— ";color:var(--acc)}
+
+/* process */
+.proc{background:var(--pale)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0;margin-top:36px;border-top:3px solid var(--deep)}
+.step{padding:22px 22px 6px 0;position:relative}
+.step b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--deep);color:#fff;font-size:17px;margin:-43px 0 16px}
+.step p{color:var(--mute);font-size:15.5px}
+:root[data-theme=dark] .step b{background:#2a6f99}
+
+/* languages */
+.langs .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:8px 14px;border-radius:999px;background:var(--pale);border:1px solid var(--line);font-size:15px;font-weight:500}
+@media(max-width:860px){.langs .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* quality */
+.qual{background:var(--deep2);color:#fff}
+.qual .lead{color:#c8dbe8}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:32px}
+.qgrid div{border-left:2px solid #ffffff2a;padding-left:18px}
+.qgrid p{color:#b9cfdd;font-size:15.5px;margin:0}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start}
+@media(max-width:900px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+.info dl{margin:24px 0 0}
+.info dt{font-size:14px;color:var(--mute);margin-top:14px}
+.info dd{margin:2px 0 0;font-weight:600}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,34px);box-shadow:0 20px 50px -30px #0b3d5c55}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+label{font-weight:600;font-size:14.5px}
+label small{font-weight:400;color:var(--mute)}
+input,select,textarea{font-size:16px;line-height:1.4;font-family:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;min-height:46px;width:100%}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--deep);box-shadow:0 0 0 3px #0b3d5c33}
+:root[data-theme=dark] input:focus,:root[data-theme=dark] select:focus,:root[data-theme=dark] textarea:focus{border-color:#5aa3cf}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px;color:var(--mute);margin:4px 0 20px}
+.chk input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none;accent-color:var(--deep)}
+.err{color:#c0392b;font-size:13.5px;min-height:0}
+:root[data-theme=dark] .err{color:#ff8a7e}
+[aria-invalid=true]{border-color:#c0392b}
+.msg{margin-top:16px;padding:14px 16px;border-radius:10px;font-size:15px;display:none}
+.msg.show{display:block}
+.msg.ok{background:#e7f3ec;color:#14532d}
+.msg.note{background:var(--pale);color:var(--ink);border:1px solid var(--line)}
+.msg.bad{background:#fdecea;color:#8a1c12}
+.sample{font-size:13px;color:var(--mute);margin-top:14px}
+
+footer{background:var(--deep2);color:#b9cfdd;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer .band{padding-block:32px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Medica Lingua home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#ef5a4c"/><path d="M12 6h6v6h6v6h-6v6h-6v-6H6v-6h6z" fill="#fff"/></svg>
+      Medica Lingua
+    </a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#languages">Languages</a>
+      <a href="#quality">Quality</a>
+    </nav>
+    <a class="btn" href="#contact">Get a quote</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Medical translation that clinicians, regulators and patients can trust</h1>
+      <p class="lead">We translate clinical, regulatory and patient-facing documents with linguists who have medical and life-sciences backgrounds, and every file is reviewed by a second specialist before delivery.</p>
+      <div class="cta">
+        <a class="btn" href="#contact">Request a free quote</a>
+        <a class="btn ghost" href="#services">See our services</a>
+      </div>
+      <ul class="facts">
+        <li>Subject-matter translators</li>
+        <li>Two-step review</li>
+        <li>Confidential handling, NDA on request</li>
+      </ul>
+    </div>
+
+    <svg viewBox="0 0 560 440" role="img" aria-label="Illustration: an English clinical report beside its Spanish translation">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9f1f7"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d6a96"/><stop offset="1" stop-color="#0e4a6e"/></linearGradient>
+      </defs>
+      <circle cx="300" cy="215" r="200" fill="#0f4a6f"/>
+      <circle cx="300" cy="215" r="140" fill="#12557e"/>
+      <!-- back document: English -->
+      <ellipse cx="190" cy="410" rx="150" ry="10" fill="#06283d" opacity=".5"/>
+      <g transform="rotate(-6 190 220)">
+        <rect x="60" y="40" width="260" height="350" rx="12" fill="url(#g1)"/>
+        <rect x="60" y="40" width="260" height="56" rx="12" fill="#d9e6ef"/>
+        <rect x="60" y="80" width="260" height="16" fill="#d9e6ef"/>
+        <text x="82" y="75" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="17" fill="#0b3d5c">Clinical study report</text>
+        <text x="82" y="122" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="12" fill="#ef5a4c">EN · Source</text>
+        <text x="82" y="148" font-family="Plus Jakarta Sans,sans-serif" font-size="12" fill="#33495a">Adverse events</text>
+        <rect x="82" y="160" width="210" height="7" rx="3.5" fill="#c6d6e2"/>
+        <rect x="82" y="175" width="180" height="7" rx="3.5" fill="#c6d6e2"/>
+        <rect x="82" y="190" width="196" height="7" rx="3.5" fill="#c6d6e2"/>
+        <text x="82" y="224" font-family="Plus Jakarta Sans,sans-serif" font-size="12" fill="#33495a">Dosage and administration</text>
+        <rect x="82" y="236" width="200" height="7" rx="3.5" fill="#c6d6e2"/>
+        <rect x="82" y="251" width="150" height="7" rx="3.5" fill="#c6d6e2"/>
+        <rect x="82" y="282" width="80" height="54" rx="6" fill="#e3edf4"/>
+        <polyline points="88,326 102,312 116,318 130,298 144,306 156,290" fill="none" stroke="#0b3d5c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <!-- front document: Spanish -->
+      <ellipse cx="370" cy="420" rx="150" ry="10" fill="#06283d" opacity=".55"/>
+      <g transform="rotate(4 370 230)">
+        <rect x="246" y="64" width="260" height="350" rx="12" fill="#ffffff"/>
+        <rect x="246" y="64" width="260" height="56" rx="12" fill="url(#g2)"/>
+        <rect x="246" y="104" width="260" height="16" fill="#0e4a6e"/>
+        <text x="268" y="99" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="16" fill="#ffffff">Informe clínico</text>
+        <text x="268" y="146" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="12" fill="#ef5a4c">ES · Translation</text>
+        <text x="268" y="172" font-family="Plus Jakarta Sans,sans-serif" font-size="12" fill="#33495a">Acontecimientos adversos</text>
+        <rect x="268" y="184" width="210" height="7" rx="3.5" fill="#d3e0ea"/>
+        <rect x="268" y="199" width="190" height="7" rx="3.5" fill="#d3e0ea"/>
+        <rect x="268" y="214" width="200" height="7" rx="3.5" fill="#d3e0ea"/>
+        <text x="268" y="248" font-family="Plus Jakarta Sans,sans-serif" font-size="12" fill="#33495a">Posología y administración</text>
+        <rect x="268" y="260" width="196" height="7" rx="3.5" fill="#d3e0ea"/>
+        <rect x="268" y="275" width="140" height="7" rx="3.5" fill="#d3e0ea"/>
+        <!-- review stamp -->
+        <g transform="translate(410 340)">
+          <circle r="36" fill="#ef5a4c"/>
+          <circle r="29" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/>
+          <path d="M-13 0 l9 9 l17 -19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <text x="268" y="352" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="12" fill="#0b3d5c">Reviewed by a</text>
+        <text x="268" y="368" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="12" fill="#0b3d5c">second linguist</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>Specialist translation across the medical lifecycle</h2>
+    <p class="lead">From first-in-human studies to the leaflet in the box, we match each project with translators who know its terminology and its regulations.</p>
+    <div class="grid" id="svcs"></div>
+  </div>
+</section>
+
+<section class="band proc" id="process">
+  <div class="wrap">
+    <h2>How a project runs</h2>
+    <p class="lead">A clear, documented workflow, so you always know who handled your file and how it was checked.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band langs" id="languages">
+  <div class="wrap">
+    <div>
+      <h2>Your documents, in the languages your patients speak</h2>
+      <p class="lead">We work in the main European, Asian and Middle Eastern languages, and can source rarer pairs for multinational trials. Don't see yours? Ask us.</p>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</section>
+
+<section class="band qual" id="quality">
+  <div class="wrap">
+    <h2>Built for accuracy and confidentiality</h2>
+    <p class="lead">In medical translation a wrong unit or a missed negation can harm a patient. Our process is designed so that never reaches you.</p>
+    <div class="qgrid" id="qual"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div class="info">
+      <h2>Request a quote</h2>
+      <p class="lead">Tell us about your documents and deadline. We reply within one business day with a fixed price and delivery date.</p>
+      <dl>
+        <dt>Email</dt><dd>hello@medicalingua.example</dd>
+        <dt>Phone</dt><dd>+1 (555) 014-2290</dd>
+        <dt>Hours</dt><dd>Monday to Friday, 8:00 to 18:00</dd>
+      </dl>
+      <p class="sample">Company name and contact details are samples: replace them with your own.</p>
+    </div>
+
+    <form id="quote" novalidate>
+      <div class="row">
+        <div class="f"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required><span class="err" id="name-e"></span></div>
+        <div class="f"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err" id="email-e"></span></div>
+      </div>
+      <div class="row">
+        <div class="f"><label for="company">Organisation <small>(optional)</small></label><input id="company" name="company" autocomplete="organization"></div>
+        <div class="f"><label for="phone">Phone <small>(optional)</small></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="f">
+        <label for="service">Type of document</label>
+        <select id="service" name="service" required>
+          <option value="">Choose one</option>
+        </select>
+        <span class="err" id="service-e"></span>
+      </div>
+      <div class="row">
+        <div class="f"><label for="from">Translate from</label><input id="from" name="from" list="langlist" placeholder="e.g. English" required><span class="err" id="from-e"></span></div>
+        <div class="f"><label for="to">Translate into</label><input id="to" name="to" list="langlist" placeholder="e.g. Spanish, German" required><span class="err" id="to-e"></span></div>
+      </div>
+      <datalist id="langlist"></datalist>
+      <div class="row">
+        <div class="f"><label for="words">Approx. word count <small>(optional)</small></label><input id="words" name="words" inputmode="numeric" placeholder="e.g. 5,000"></div>
+        <div class="f"><label for="deadline">Deadline <small>(optional)</small></label><input id="deadline" name="deadline" type="date"></div>
+      </div>
+      <div class="f">
+        <label for="message">Project details</label>
+        <textarea id="message" name="message" placeholder="What are the documents for, who will read them, and any terminology or formatting requirements?" required></textarea>
+        <span class="err" id="message-e"></span>
+      </div>
+      <label class="chk" for="consent"><input type="checkbox" id="consent" name="consent" required> I agree that Medica Lingua may use these details to reply to my enquiry. Please don't include patient-identifiable information in this form.</label>
+      <span class="err" id="consent-e"></span>
+      <button class="btn" type="submit" id="send">Send request</button>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="band">
+    <div class="wrap">
+      <span><b style="color:#fff">Medica Lingua</b> · Medical and life-sciences translation</span>
+      <span>© <span id="yr"></span> Medica Lingua. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+/* Set this to your form service URL (for example a Formspree or Getform endpoint) to receive submissions by email. */
+const FORM_ENDPOINT = "";
+
+const ic = {
+  trial:'<rect x="8" y="6" width="28" height="34" rx="4" fill="#0b3d5c"/><rect x="14" y="2" width="16" height="8" rx="3" fill="#ef5a4c"/><path d="M15 20h14M15 27h14M15 34h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+  reg:'<path d="M22 3 39 10v12c0 10-8 17-17 20C13 39 5 32 5 22V10z" fill="#0b3d5c"/><path d="m14 22 6 6 11-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  device:'<rect x="4" y="10" width="36" height="24" rx="5" fill="#0b3d5c"/><polyline points="9,23 16,23 19,16 24,30 27,21 35,21" fill="none" stroke="#ef5a4c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="16" y="36" width="12" height="4" rx="2" fill="#0b3d5c"/>',
+  patient:'<circle cx="22" cy="13" r="8" fill="#0b3d5c"/><path d="M7 40c0-9 7-15 15-15s15 6 15 15z" fill="#0b3d5c"/><path d="M19 32h6M22 29v6" stroke="#ef5a4c" stroke-width="3" stroke-linecap="round"/>',
+  pharma:'<rect x="6" y="16" width="32" height="14" rx="7" transform="rotate(-35 22 23)" fill="#0b3d5c"/><path d="M22 23 31 10a7 7 0 0 1 10 11l-9 7z" fill="#ef5a4c" transform="translate(-6 2)"/>',
+  report:'<rect x="6" y="4" width="32" height="36" rx="4" fill="#0b3d5c"/><rect x="12" y="24" width="5" height="10" fill="#fff"/><rect x="20" y="18" width="5" height="16" fill="#fff"/><rect x="28" y="12" width="5" height="22" fill="#ef5a4c"/>'
+};
+
+const services = [
+  {i:'trial', t:'Clinical trials', d:'Documents for every phase of a study, translated for sites, ethics committees and participants.', l:['Protocols and investigator brochures','Informed consent forms','Patient diaries and COAs']},
+  {i:'reg', t:'Regulatory submissions', d:'Submission-ready translations that follow the required templates and terminology.', l:['SmPCs, labels and PILs','Dossier modules','Correspondence with authorities']},
+  {i:'device', t:'Medical devices', d:'Technical and user documentation for devices, software and diagnostics.', l:['Instructions for use','User interfaces and software strings','Technical files']},
+  {i:'patient', t:'Patient materials', d:'Clear, readable translations for patients and carers, adapted to reading level and culture.', l:['Leaflets and discharge notes','Questionnaires','Hospital and clinic communications']},
+  {i:'pharma', t:'Pharmaceutical', d:'Translation for manufacturing, safety and medical affairs teams.', l:['Pharmacovigilance and case reports','SOPs and batch records','Training materials']},
+  {i:'report', t:'Medical records and research', d:'Confidential translation of patient records, journal articles and conference material.', l:['Medical reports and histories','Scientific publications','Abstracts and posters']}
+];
+
+const steps = [
+  {t:'Scope and quote', d:'We review your files, confirm word count, formats and deadline, and send a fixed quote.'},
+  {t:'Specialist translation', d:'A native-speaking translator with expertise in your subject area translates using your glossary.'},
+  {t:'Independent review', d:'A second linguist checks accuracy, terminology, numbers and units against the source.'},
+  {t:'Delivery and support', d:'You receive files in their original format, plus a term base you can reuse on later projects.'}
+];
+
+const langs = ['Arabic','Chinese (Simplified)','Chinese (Traditional)','Czech','Danish','Dutch','English','Finnish','French','German','Greek','Hebrew','Hindi','Hungarian','Italian','Japanese','Korean','Norwegian','Polish','Portuguese (Brazil)','Portuguese (Portugal)','Romanian','Russian','Spanish','Swedish','Thai','Turkish','Ukrainian','Vietnamese'];
+
+const quality = [
+  {t:'Medical-background linguists', d:'Translators are matched to projects by specialty, such as oncology, cardiology or devices.'},
+  {t:'Terminology management', d:'Project glossaries and translation memory keep terms consistent across every document.'},
+  {t:'Number and unit checks', d:'Doses, units, ranges and dates are checked against the source as a separate step.'},
+  {t:'Secure file handling', d:'Encrypted transfer, access limited to the project team, and confidentiality agreements on request.'}
+];
+
+const $ = id => document.getElementById(id);
+$('svcs').innerHTML = services.map(s => `<article class="svc"><svg viewBox="0 0 44 44" aria-hidden="true">${ic[s.i]}</svg><h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+$('steps').innerHTML = steps.map((s,i) => `<div class="step"><b>${i+1}</b><h3>${s.t}</h3><p>${s.d}</p></div>`).join('');
+$('chips').innerHTML = langs.map(l => `<span>${l}</span>`).join('');
+$('langlist').innerHTML = langs.map(l => `<option value="${l}">`).join('');
+$('qual').innerHTML = quality.map(q => `<div><h3>${q.t}</h3><p>${q.d}</p></div>`).join('');
+$('service').insertAdjacentHTML('beforeend', services.map(s => `<option>${s.t}</option>`).join('') + '<option>Other</option>');
+$('yr').textContent = new Date().getFullYear();
+
+const form = $('quote'), msg = $('msg'), send = $('send');
+const checks = {
+  name: v => v.trim() ? '' : 'Please enter your name.',
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Please enter a valid email address.',
+  service: v => v ? '' : 'Please choose a document type.',
+  from: v => v.trim() ? '' : 'Please enter the source language.',
+  to: v => v.trim() ? '' : 'Please enter at least one target language.',
+  message: v => v.trim().length >= 10 ? '' : 'Please tell us a little about the project.',
+  consent: (v, el) => el.checked ? '' : 'Please tick to agree before sending.'
+};
+const validate = id => {
+  const el = $(id), e = checks[id](el.value, el);
+  $(id + '-e').textContent = e;
+  el.setAttribute('aria-invalid', e ? 'true' : 'false');
+  return !e;
+};
+Object.keys(checks).forEach(id => $(id).addEventListener('blur', () => validate(id)));
+
+const show = (cls, text) => { msg.className = 'msg show ' + cls; msg.textContent = text; };
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const bad = Object.keys(checks).filter(id => !validate(id));
+  if (bad.length) { $(bad[0]).focus(); show('bad', 'Please fix the highlighted fields.'); return; }
+  if (!FORM_ENDPOINT) {
+    show('note', 'Preview only: this form is not connected to an inbox yet, so nothing was sent. Set FORM_ENDPOINT in the page script to start receiving requests.');
+    return;
+  }
+  send.disabled = true; send.textContent = 'Sending…';
+  try {
+    const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+    if (!r.ok) throw new Error(r.status);
+    form.reset();
+    show('ok', 'Thank you. Your request has been received and we will reply within one business day.');
+  } catch (err) {
+    show('bad', 'Sorry, your request could not be sent. Please email us directly at hello@medicalingua.example.');
+  } finally {
+    send.disabled = false; send.textContent = 'Send request';
+  }
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
